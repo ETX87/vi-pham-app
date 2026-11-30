@@ -47,7 +47,7 @@
     // khai frontend can de subscribe), an toan de trong "vars". VAPID_SERVER_PRIVATE_KEY dat qua
     // "wrangler secret put" (xem DEPLOY.md).
     "VAPID_SUBJECT": "mailto:smarttrade.vp@gmail.com",
-    "VAPID_SERVER_PUBLIC_KEY": "BLg-hiMMgzbs-nlPru7RFMzfbKFsZUMQ4D4zYj4TnOGSe5aGteePNsZJlHLMln_FrmZ1EGPb__3psLZbRDPGmjU"
+    "VAPID_SERVER_PUBLIC_KEY": "BGzOe7DhfK9R6IgF2-W2AQT_IM87CMLR3qQHlfoZ5AqgTJC15nBnSxNCYpaI6oUzuqns-JBaaj71_klSlqOLp6k"
   }
 
   // Cac gia tri NHAY CAM (khong dat trong "vars" - dat qua "wrangler secret put", xem DEPLOY.md):

@@ -70,3 +70,12 @@
 ## Cửa sổ thông tin eOffice (popup Giám đốc)
 
 `GET /api/cua-so` (không cần đăng nhập) → Worker gọi `csApi` eOffice bằng secret `CUA_SO_KHOA`, đệm 60 giây, kèm tranh SVG. Frontend `CuaSoThongTin` hiện mỗi lần mở app (và khi quay lại sau ≥ 10 phút ẩn), nút "Vào app" khoá theo `khoaNutGiay`. Lỗi / chậm / chưa có khoá → không hiện, vào app bình thường. Cùng 1 bộ mã ở mọi app hệ DVBH (bản gốc ở linh-kien-app).
+
+## Thông báo đẩy (Web Push) — khoá VAPID & tự kiểm khoá
+
+- Cặp khoá VAPID: khoá công khai trong `wrangler.jsonc` (`VAPID_SERVER_PUBLIC_KEY`), khoá bí mật là secret `VAPID_SERVER_PRIVATE_KEY`
+  (bản gốc trong kho etx87-khoa). Đổi khoá thì mọi đăng ký cũ trên máy người dùng hết hiệu lực. Đổi lần gần nhất: 30/11/2026.
+- Mỗi lần mở app (sau đăng nhập), app so khoá của đăng ký trên máy với khoá server: khác → tự huỷ + đăng ký lại (không hỏi lại nếu đã có quyền).
+  Không tự sửa được (quyền bị thu hồi / chặn, đăng ký lỗi) → thẻ đáy màn hình "Thông báo trên máy này đã ngừng" + nút "Bật lại thông báo";
+  "Để sau" chỉ ẩn trong phiên, lần mở sau vẫn nhắc tới khi bật lại hoặc người dùng tự tắt.
+- Bấm "Bật thông báo" khi máy còn đăng ký khoá cũ → huỷ đăng ký cũ trước rồi mới đăng ký khoá mới.

@@ -3,6 +3,20 @@
 > Mỗi đợt làm việc 1 mục, **mới nhất ở trên**: ngày, phiên bản, yêu cầu, đã làm gì, kiểm thử gì, việc còn dở. Chỉ ghi thêm, không xoá mục cũ.
 > Không ghi tài khoản, mật khẩu, khoá hay mô tả lỗ hổng bảo mật vào file này (repo có thể công khai).
 
+## 30/11/2026 — (không đánh số phiên bản): Đổi khoá thông báo đẩy (VAPID) + app tự kiểm khoá, báo người dùng bật lại
+
+- Yêu cầu (nguyên văn): "Làm, đổi cả 4 app" + "sửa code để các app liên quan tự kiểm tra lại 1 mã sai để báo lại người dùng bật cấp quyền lại"
+- Lý do: khoá bí mật VAPID đang chạy trên Cloudflare không có bản gốc trong kho khoá etx87-khoa (Trợ lý Mây báo 30/11), Cloudflare không cho đọc lại →
+  sinh cặp khoá mới: bản gốc vào kho trước (`dat-khoa`), rồi mới cài lên Cloudflare. Khoá công khai mới ghi trong `wrangler.jsonc`.
+- Đã làm: `frontend/src/hooks/usePushNotifications.ts` mỗi lần mở app tự KIỂM KHOÁ: đăng ký trên máy gắn khoá công khai khác khoá server
+  (`/api/push/vapid-public-key`) → tự huỷ đăng ký cũ + đăng ký lại bằng khoá mới (đã có quyền thì không hỏi lại). Không tự sửa được (quyền bị thu hồi /
+  bị chặn, đăng ký lỗi) → `components/BatLaiThongBao.tsx`: thẻ đáy màn hình "Thông báo trên máy này đã ngừng" + nút "Bật lại thông báo" / "Để sau"
+  (ẩn trong phiên; mở app lần sau vẫn nhắc tới khi bật lại hoặc tự tắt). Bấm bật khi máy còn đăng ký khoá cũ → huỷ trước rồi đăng ký mới (trước đây
+  trình duyệt từ chối hoặc dùng lại đăng ký cũ). Nhiều chỗ dùng hook chỉ kiểm 1 lần / trang và đồng bộ trạng thái cho nhau.
+- Dọn dữ liệu: sau deploy xoá các dòng đăng ký thông báo tạo trước lần đổi khoá trong D1 (đã vô hiệu, gửi tới đều bị từ chối).
+- Kiểm thử: build + typecheck frontend qua; khoá bí mật đọc lại từ kho suy ra đúng khoá công khai mới. Kết quả sau deploy ghi ở mục kế tiếp.
+- Ảnh hưởng người dùng: ai mở app sau khi đổi sẽ tự đăng ký lại; người chưa mở app sẽ không nhận thông báo đẩy cho tới lần mở kế tiếp.
+
 ## 27/11/2026 — Sửa lỗi KTV không tải được ảnh bằng chứng
 
 **Yêu cầu (nguyên văn):** "các ktv báo lỗi không thể up ảnh lên" (kèm ảnh chụp lỗi "Decryption failed … AES-GCM").

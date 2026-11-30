@@ -11,6 +11,7 @@ import { AdminScreen } from "./modules/AdminScreen";
 import { AccountScreen } from "./modules/AccountScreen";
 import { HuongDanScreen } from "./modules/HuongDanScreen";
 import { usePushNotifications } from "./hooks/usePushNotifications";
+import { BatLaiThongBao } from "./components/BatLaiThongBao";
 import { BottomTabBar, type MobileTab } from "./layout/BottomTabBar";
 import { api } from "./api/client";
 import { LoaiLoiProvider } from "./contexts/LoaiLoiContext";
@@ -100,6 +101,7 @@ function MainApp() {
     <LoaiLoiProvider>
     <KetQuaCap1Provider>
     <div className="app-shell">
+      <BatLaiThongBao />
       <div className="topbar">
         <div className="topbar-title">
           <img src="/icon-192.png" width={24} height={24} style={{ borderRadius: 6 }} alt="" />
