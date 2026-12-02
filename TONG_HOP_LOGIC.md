@@ -17,7 +17,7 @@
 | DVBH → app | `POST /api/nhan-vi-pham` | DVBH đẩy sự kiện vi phạm (cùng 1 endpoint, phân biệt `loai_su_kien`): `nghi_ngo_moi` = tạo vi phạm mới; `cap_nhat` + `nguon_cap_nhat` (vd `qc_chot_cap_2`) = QC chốt / bỏ vi phạm. Đặc tả: `PARTNER_API_GUIDE.md` mục 9. |
 | App → DVBH | gửi giải trình | Giải trình KTV nộp được đẩy ngược về DVBH; lỗi mạng thì **cron mỗi giờ** (`0 * * * *`) gửi lại các giải trình chưa đồng bộ. |
 | App Đặt hàng linh kiện → app | `POST /api/partner/sync/ktv` | Danh bạ KTV (mã KTV, email đăng nhập, khu vực) do app linh kiện **chủ động đẩy mỗi giờ**; app này chỉ đọc (cache). |
-| App → DVBH | tra cứu case | Chi tiết vi phạm mở popup "Thông tin case (DVBH)": tự lấy lần đầu, nút "🔄 Đồng bộ" lấy lại; giới hạn 1 lần / 5 phút / case và 5 giây giữa 2 case khác nhau. |
+| App → DVBH | tra cứu case | Chi tiết vi phạm mở popup "Thông tin case (DVBH)": tự lấy lần đầu, nút "🔄 Đồng bộ" lấy lại; giới hạn 1 lần / 5 phút / case và 5 giây giữa 2 case khác nhau. Kèm "Lịch sử hẹn lịch" (DVBH `preview.lich_hen`, từ 02/12/2026): mỗi lần hẹn = tạo lúc, hẹn lúc, lý do (KTV hẹn / KH hẹn lại lịch), trạng thái, ghi chú; cache cũ chưa có trường này tự đồng bộ lại 1 lần. |
 | App → DVBH | thống kê KTV | "Báo cáo nhanh" đọc số liệu công việc từ DVBH qua bảng cache `thong_ke_dvbh_cache` (làm mới tối đa 1 lần/giờ). |
 
 ## 3. Vòng đời 1 vi phạm

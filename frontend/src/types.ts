@@ -95,6 +95,22 @@ export interface CaseLookupPreview {
   xu_ly_24h_bucket: string | null;
   ly_do_huy: string | null;
   link_hinh_anh: string[];
+  // Log lich su hen lich (DVBH them 02/12/2026) - cache cu truoc ngay nay KHONG co field nay (undefined).
+  lich_hen?: CaseLookupLichHen[];
+}
+
+// 1 lan hen lich ky thuat (nguon Odoo qua DVBH case-lookup, preview.lich_hen - them 02/12/2026). Thu tu TAO cu -> moi.
+// Odoo khong co truong "ly do" rieng: ly_do = nhan tu nguoi_hen_lich (KTV hen / KH hen lai lich), chi tiet o ghi_chu.
+export interface CaseLookupLichHen {
+  stt: number;
+  ngay_tao: string | null; // tao lich luc (gio VN)
+  thoi_gian_hen: string | null; // hen luc (gio VN)
+  nguoi_hen_lich: string | null; // "technician" | "customer"
+  ly_do: string | null;
+  trang_thai: string | null; // "active" | "moved" | "cancelled"
+  trang_thai_label: string | null;
+  ghi_chu: string | null;
+  anh_bang_chung: string[];
 }
 
 export interface CaseLookupGiaiTrinh {

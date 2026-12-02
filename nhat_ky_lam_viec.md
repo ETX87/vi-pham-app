@@ -3,6 +3,14 @@
 > Mỗi đợt làm việc 1 mục, **mới nhất ở trên**: ngày, phiên bản, yêu cầu, đã làm gì, kiểm thử gì, việc còn dở. Chỉ ghi thêm, không xoá mục cũ.
 > Không ghi tài khoản, mật khẩu, khoá hay mô tả lỗ hổng bảo mật vào file này (repo có thể công khai).
 
+## 02/12/2026 — Hiện "Lịch sử hẹn lịch" trong Thông tin case (DVBH)
+
+- Yêu cầu (nguyên văn): "đẩy log lịch sử hẹn lịch vào app vi phạm cho ktv nhìn thấy (tạo lúc mấy h, hẹn mấy giờ, lý do + ghi chú)".
+- Đã làm: DVBH v1.685 trả thêm `preview.lich_hen` ở case-lookup; app này thêm kiểu `CaseLookupLichHen` + khối "Lịch sử hẹn lịch" trong
+  `CaseLookupPanel.tsx` (lần N · lý do · trạng thái · tạo lịch lúc · hẹn lúc · ghi chú · link ảnh bằng chứng). Cache case đồng bộ trước ngày này
+  không có trường → tự xin lại 1 lần, lỗi giới hạn tần suất khi đồng bộ im lặng thì không hiện thông báo. Không cần migration (nằm trong `preview_json`).
+- Kiểm thử: `npm run build` (frontend) + typecheck backend.
+
 ## 30/11/2026 — Kết quả đổi khoá VAPID trên production
 
 - Thứ tự đã chạy: khoá bí mật mới vào kho etx87-khoa (`dat-khoa --chi-kho`) → commit + đẩy origin/etx87 → deploy (khoá công khai mới) → cài
